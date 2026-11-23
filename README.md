@@ -4,7 +4,7 @@
 
 [中文说明](README.zh-CN.md) · [Examples](examples) · [Environment setup](docs/environment_setup.md) · [Statistical methods](docs/statistical_methods.md) · [Changelog](#changelog)
 
-AmpliconSuite Cross-Version Concordance is an independent, local research tool. It compares existing AmpliconSuite outputs, orchestrates selected-seed AA/AC runs, and compares native seed discovery from whole-genome CNVkit. It produces per-sample similarity ladders, paired difference tables and compatibility reports.
+AmpliconSuite Cross-Version Concordance is an independent, local research tool, coded by AI. It compares existing AmpliconSuite outputs, orchestrates selected-seed AA/AC runs, and compares native seed discovery from whole-genome CNVkit. It produces per-sample similarity ladders, paired difference tables and compatibility reports.
 
 **Version:** 0.5.0.dev2 · **Fixed reference:** Suite **1.6.2**, AA **1.6.r2**, AC **2.0.1**. The reference is frozen; installing a newer upstream release does not change it. This project is not an official AmpliconSuite component.
 
