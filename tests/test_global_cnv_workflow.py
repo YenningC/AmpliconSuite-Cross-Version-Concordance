@@ -8,7 +8,7 @@ from unittest.mock import patch
 import pysam
 
 from ascompare.common import atomic_json, digest
-from ascompare.concordance import load_manifest, run_concordance
+from ascompare.concordance import load_manifest, _run_archived_workflow as run_concordance
 from ascompare.concordance_global_workflow import _cnvkit_runtime, _source_evidence
 
 

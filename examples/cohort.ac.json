@@ -1,0 +1,12 @@
+{
+  "mode": "ac_cohort",
+  "reference_ac": "2.0.1",
+  "ac_versions": ["1.5.2", "2.0.0", "2.0.1"],
+  "reference": {"build": "hg19", "aa_data_repo": "../resources/AA_DATA_REPO"},
+  "runtimes": [
+    {"ac_version": "1.5.2", "ac_python": "../envs/ac152/bin/python", "ac_script": "../sources/AmpliconClassifier-b8a0abf1d4ef/amplicon_classifier.py"},
+    {"ac_version": "2.0.0", "ac_python": "../envs/ac200/bin/python", "ac_script": "../sources/AmpliconClassifier-f12309c645c5/amplicon_classifier.py"},
+    {"ac_version": "2.0.1", "ac_python": "../envs/ac201/bin/python", "ac_script": "../sources/AmpliconClassifier-2ec0c146f78e/amplicon_classifier.py"}
+  ],
+  "samples_tsv": "cohort.samples.tsv"
+}

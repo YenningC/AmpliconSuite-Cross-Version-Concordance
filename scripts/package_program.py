@@ -24,7 +24,7 @@ def main():
     source=args.source.resolve();out=args.out.resolve()
     if source==out or source in out.parents:
         parser.error('Output must be outside the repository')
-    required=('README.md','README.zh-CN.md','GITHUB_UPLOAD.md','LICENSE','.gitignore',
+    required=('README.md','README.zh-CN.md','README.legacy.md','README.legacy.zh-CN.md','GITHUB_UPLOAD.md','LICENSE','.gitignore',
               'pyproject.toml','requirements.txt','versions.lock.json','official_tools.lock.json','validation_summary.json')
     files=[]
     for name in required:

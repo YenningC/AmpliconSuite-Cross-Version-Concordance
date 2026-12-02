@@ -443,6 +443,13 @@ def _bridge(original, replay, seeds):
 
 
 def run_concordance(config, lock, entries, out, check_only=False):
+    if config.get('mode') != 'results_only':
+        raise ValueError('Legacy analysis supports reading existing results only; AA reconstruction is unavailable')
+    return _run_archived_workflow(config, lock, entries, out, check_only)
+
+
+def _run_archived_workflow(config, lock, entries, out, check_only=False):
+    """Retained for legacy results-only reporting and historical regression fixtures."""
     from .concordance_import import import_result, reclassify_result
     from .concordance_cnv import run_local_upstream
     from .concordance_report import write_concordance_reports
@@ -854,7 +861,11 @@ def _run_locked(config, lock, entries, out, check_only):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description='AmpliconSuite Cross-Version Concordance: global CNVkit discovery and version-specific seed reconstruction')
+    return _cli(argv)
+
+
+def _cli(argv=None, *, archived=False):
+    parser = argparse.ArgumentParser(description='Batch comparison of official AmpliconClassifier releases on archived AA reconstructions')
     parser.add_argument('--version', action='version', version=PROGRAM_VERSION)
     sub = parser.add_subparsers(dest='command', required=True)
     for name in ('check', 'run'):
@@ -872,9 +883,35 @@ def main(argv=None):
     p.add_argument('--out', required=True)
     p.add_argument('--versions', nargs='+')
     p.add_argument('--lock')
-    sub.add_parser('versions')
+    sub.add_parser('versions', help='Historical Suite component locks')
+    sub.add_parser('ac-versions', help='List the AC releases available for cohort reclassification')
+    p = sub.add_parser('prepare-ac', help='Fetch only the verified AC and matching BFB sources')
+    p.add_argument('--versions', required=True, nargs='+')
+    p.add_argument('--out', required=True)
     args = parser.parse_args(argv)
     try:
+        if args.command in ('check', 'run'):
+            header = json.loads(Path(args.manifest).read_text())
+            mode = header.get('mode', 'ac_cohort')
+            if mode == 'with_bam':
+                raise ValueError('This release accepts archived AA outputs only. Use mode ac_cohort with aa_dir; BAM/AA reconstruction is unavailable.')
+            if mode == 'ac_cohort':
+                from .cohort import run_cohort
+                return run_cohort(args.manifest, args.out, check=args.command == 'check')
+            if mode == 'results_only' and not archived and args.command == 'run':
+                raise ValueError('New runs use mode ac_cohort. Supply archived aa_dir paths and ac_versions. To view an existing legacy run, use report.')
+            if mode != 'results_only':
+                raise ValueError('Unknown input mode. Use ac_cohort with archived AA outputs.')
+        if args.command == 'ac-versions':
+            from .cohort import DEFAULT_AC, ac_panel
+            print(json.dumps({'reference_ac': DEFAULT_AC, 'releases': [
+                {'ac': v, 'commit': entry['ac']['commit'], 'bfb': (entry.get('bfb') or {}).get('version')}
+                for v, entry in ac_panel().items()]}, indent=2))
+            return 0
+        if args.command == 'prepare-ac':
+            from .cohort import prepare_ac
+            print(json.dumps(prepare_ac(args.versions, args.out), indent=2))
+            return 0
         if args.command == 'import-samples':
             from .concordance_batch import import_samples
             config = import_samples(args.samples, args.config, args.out)
@@ -895,20 +932,28 @@ def main(argv=None):
                 for e in lock['versions'] if e.get('suite')]), indent=2))
             return 0
         if args.command == 'demo':
-            from .concordance_demo import demo
+            if archived:
+                from .concordance_demo import demo
+            else:
+                from .cohort_demo import demo
             demo(args.out)
             return 0
         if args.command == 'report':
             from .concordance_report import write_concordance_reports
             out = Path(args.out).resolve()
             source = Path(args.from_run).resolve() if args.from_run else out
+            if (source / 'cohort_run.json').is_file():
+                from .cohort import redraw_cohort
+                redraw_cohort(source, out if args.from_run else None)
+                print('Cohort report: ' + str(out / 'cohort_report.html'))
+                return 0
             original = json.loads((source / 'provenance.json').read_text())
             run_version = original.get('program_version')
-            if run_version not in {PROGRAM_VERSION, '0.5.0.dev1', '0.5.0.dev0', '0.4.4.dev2', '0.4.4.dev1', '0.4.4.dev0', '0.4.3', '0.4.2', '0.4.1', '0.4.0',
+            if run_version not in {PROGRAM_VERSION, '0.5.0.dev2', '0.5.0.dev1', '0.5.0.dev0', '0.4.4.dev2', '0.4.4.dev1', '0.4.4.dev0', '0.4.3', '0.4.2', '0.4.1', '0.4.0',
                                    '0.3.0', '0.3.1', '0.3.2'}:
                 raise ValueError('Use the original program version to redraw this report, or run the manifest into a new output directory')
             names = ('downstream_records.json', 'upstream_records.json', 'config.resolved.json')
-            if run_version in {PROGRAM_VERSION, '0.5.0.dev1', '0.5.0.dev0', '0.4.4.dev2', '0.4.4.dev1', '0.4.4.dev0', '0.4.3', '0.4.2'}:
+            if run_version in {PROGRAM_VERSION, '0.5.0.dev2', '0.5.0.dev1', '0.5.0.dev0', '0.4.4.dev2', '0.4.4.dev1', '0.4.4.dev0', '0.4.3', '0.4.2'}:
                 names += ('local_cnv_comparator_records.json',)
             expected = json.loads((source / 'report_inputs.sha256.json').read_text())
             if set(expected) != set(names):
@@ -943,6 +988,11 @@ def main(argv=None):
     except Exception as exc:
         print('ERROR: ' + str(exc), file=sys.stderr)
         return 2
+
+
+def _legacy_cli(argv=None):
+    """Exercise archived results-only CLI behavior in historical regression fixtures."""
+    return _cli(argv, archived=True)
 
 
 if __name__ == '__main__':

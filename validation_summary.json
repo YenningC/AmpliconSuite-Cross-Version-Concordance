@@ -1,45 +1,14 @@
 {
-  "date": "2026-11-18",
-  "program_version": "0.4.2",
-  "reference_version": "suite-1.6.2",
-  "formal_suite_versions": 11,
+  "program_version": "0.6.0.dev0",
+  "reference_ac": "2.0.1",
+  "date": "2026-12-02",
   "regression_tests": {
-    "discovered": 311,
-    "passed": 311,
-    "skipped": 0,
+    "discovered": 426,
+    "passed": 423,
+    "skipped": 3,
     "failed": 0,
-    "log_sha256": "029dc6c9b8bf261ff55bb73ce7caf97490f844ea6526cd875a060f3b5563f298",
-    "actual_cnvkit_synthetic": "0.9.13 matched_normal"
+    "log_sha256": "82d30df8cf9d33a87cae8d9e48441fb65614b8e262c9d7b12a617af46a1ef26b"
   },
-  "additional_cnvkit_integration": {
-    "version": "0.9.10",
-    "mode": "matched_normal",
-    "data": "synthetic",
-    "passed": true,
-    "log_sha256": "733c2bd112ee5497bc1bbb78bd15bb6a5ffc24816ea02e2dc7c473da910c5e59"
-  },
-  "native_aa_synthetic_probe": {
-    "suite_versions": [
-      "suite-1.2.2",
-      "suite-1.3.3",
-      "suite-1.3.4",
-      "suite-1.3.7"
-    ],
-    "results": "docs/validation/legacy_aa_background.synthetic.json",
-    "sha256": "c3faf97b7369a27b7aec339e6982a5014cf79164822ff94207fd33652cd0ff20",
-    "assay": "seeded FULL/EXPLORE and background-only, cold vs reused; active downsampling",
-    "scope": "synthetic AA cold/reuse measurements only"
-  },
-  "verification_scope": "Local Python regression and native synthetic integration tests; hosted CI and published environment apply to previously published releases.",
-  "source_version_local_cnvkit_control": {
-    "data": "artificial tumor and artificial matched normal",
-    "source_version": "0.9.14",
-    "comparison_versions": [
-      "0.9.10",
-      "0.9.13"
-    ],
-    "fixed_filter": "Suite 1.6.1 / AA 1.6.r1",
-    "results": "docs/validation/local_cnv_versions.synthetic.json",
-    "sha256": "058f241fa7119175fc4ede4d837e2616dfa36957e20ea3688316956be4556219"
-  }
+  "scope": "Software regression tests plus separate local AC execution checks. No patient inputs, results, identifiers, or local paths included in the distribution.",
+  "aa_reconstruction": false
 }

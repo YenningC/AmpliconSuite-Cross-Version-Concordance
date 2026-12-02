@@ -1,19 +1,11 @@
 {
-  "program_version": "0.3.0",
+  "program_version": "0.6.0.dev0",
   "regression_tests": {
-    "discovered": 232,
-    "passed": 231,
-    "skipped": 1,
+    "discovered": 426,
+    "passed": 423,
+    "skipped": 3,
     "failed": 0,
-    "log_sha256": "38de1e4a8283ee52422eca7d4b023aed7a01ea9737dbc948a68f504dbcb453ac"
+    "log_sha256": "82d30df8cf9d33a87cae8d9e48441fb65614b8e262c9d7b12a617af46a1ef26b"
   },
-  "wheel_install": {
-    "passed": true,
-    "commands_passed": 9,
-    "outside_source_directory": true,
-    "scope": "Isolated venv with explicitly reused scientific dependencies",
-    "sha256": "9a94e03d6c3b3e4b954abf47326f70e70f5c631348b76c78aec3959e9528f0ed"
-  },
-  "synthetic_only": true,
-  "github_upload_performed": false
+  "wheel_install_scope": "See local validation records. No computational runtimes are bundled in the wheel."
 }

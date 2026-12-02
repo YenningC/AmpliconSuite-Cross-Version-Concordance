@@ -172,7 +172,7 @@ class ConcordanceTimingTests(unittest.TestCase):
         self.assertIn('not repeated', row['notes'])
 
     def test_normal_cli_demo_and_resume_write_per_invocation_stage_timing(self):
-        from ascompare.concordance import main
+        from ascompare.concordance import _legacy_cli as main
         out = self.root / 'workflow'
         with patch('ascompare.concordance_report._plots'):
             self.assertEqual(main(['demo', '--out', str(out)]), 0)

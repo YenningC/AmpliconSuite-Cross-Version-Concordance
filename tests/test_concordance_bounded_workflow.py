@@ -17,7 +17,7 @@ from unittest.mock import patch
 import pysam
 
 from ascompare.concordance import (_bridge,fast_fingerprint,load_manifest,project_record,
-                                 run_concordance,run_bounded_downstream)
+                                 _run_archived_workflow as run_concordance,run_bounded_downstream)
 from ascompare.common import atomic_json,digest
 from ascompare.full_suite import run_full_suite
 from ascompare.parsing import parse_run

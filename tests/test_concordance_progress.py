@@ -8,7 +8,7 @@ import unittest
 from unittest.mock import patch
 
 from ascompare.common import atomic_json, digest, table
-from ascompare.concordance import main
+from ascompare.concordance import _legacy_cli as main
 from ascompare.concordance_demo import write_demo_manifest
 
 

@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from ascompare.concordance import load_manifest,main,run_concordance
+from ascompare.concordance import load_manifest, _legacy_cli as main, run_concordance
 from ascompare.concordance_demo import write_demo_manifest,SOURCE_VERSION,REFERENCE_VERSION
 from ascompare.common import atomic_json,digest
 

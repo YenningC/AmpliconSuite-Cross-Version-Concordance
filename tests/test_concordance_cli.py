@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from ascompare.concordance import main
+from ascompare.concordance import _legacy_cli as main
 from ascompare.versions import load_lock
 from scripts.build_concordance_manifest import build
 
